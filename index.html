@@ -52,8 +52,8 @@ const tg=window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : nu
 if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#080609');tg.setBackgroundColor('#080609');}catch(e){}}
 function notice(text){toast.textContent=text;toast.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
 function tap(){try{tg?.HapticFeedback?.impactOccurred('medium')}catch(e){}}
-document.getElementById('enter').addEventListener('click',()=>{tap();notice('Кнопка входа готова. Подключение каталога добавим следующим этапом.');});
-document.getElementById('exit').addEventListener('click',()=>{tap();notice('Очистка каталога подключается на серверном этапе.');});
+document.getElementById('enter').addEventListener('click',()=>{tap();if(tg?.openTelegramLink){tg.openTelegramLink('https://t.me/WolfEmpire_Hub_bot');}else{window.location.href='https://t.me/WolfEmpire_Hub_bot';}});
+document.getElementById('exit').addEventListener('click',()=>{tap();try{localStorage.clear();sessionStorage.clear();}catch(e){}if(tg?.close){tg.close();}else{notice('Локальная сессия очищена.');}});
 </script>
 </body>
 </html>
