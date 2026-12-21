@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090c">
+<title>Wolf Empire</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#09090c;color:#eee;font-family:Georgia,serif}
+body{min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#4b1018 0,#1b0b10 35%,#08090d 76%)}
+.scene{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 18px calc(22px + env(safe-area-inset-bottom));position:relative;isolation:isolate}
+.scene:before,.scene:after{content:"";position:absolute;z-index:-1;top:8%;bottom:22%;width:2px;background:linear-gradient(transparent,#7c202a,transparent);box-shadow:0 0 24px #d20d27}
+.scene:before{left:7%}.scene:after{right:7%}
+.brand{font:700 13px/1.2 Arial,sans-serif;letter-spacing:.45em;color:#d9b8a0;text-shadow:0 0 12px #9d1828;margin-top:12px}
+.throne{width:min(92vw,520px);height:min(64vh,620px);min-height:390px;display:grid;place-items:center;position:relative}
+.back{position:absolute;inset:4% 8% 0;border:4px ridge #8e653b;border-radius:48% 48% 18px 18px;background:linear-gradient(135deg,#3b1119,#120b0e 55%,#5a1921);box-shadow:inset 0 0 40px #000,0 0 40px #9b1024}
+.back:before{content:"♛";position:absolute;top:7%;left:0;right:0;text-align:center;color:#d6a64c;font-size:52px;text-shadow:0 0 18px #ed142d}
+.wolf{position:relative;text-align:center;filter:drop-shadow(0 10px 12px #000);animation:breath 1.5s ease-in-out infinite}
+.head{font-size:clamp(110px,31vw,190px);line-height:1.15;display:block;text-shadow:0 4px 0 #21191b,0 0 26px #e02032}
+.crown{font-size:48px;color:#d9a64a;display:block;margin-bottom:-25px;text-shadow:0 0 12px #e21c32}
+.cigar{font:italic 20px Georgia;color:#e3a06a;text-shadow:0 0 12px #f33;animation:puff 1.5s ease-in-out infinite}
+.smoke{font-size:34px;color:#aaa;animation:smoke 1.5s ease-out infinite}
+@keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes puff{0%,35%,100%{opacity:.7;transform:translateY(0)}55%{opacity:1;transform:translateY(-9px)}}
+@keyframes smoke{0%,40%{opacity:0;transform:translateY(8px)}70%{opacity:.8}100%{opacity:0;transform:translateY(-28px)}}
+.buttons{width:min(100%,520px);display:grid;gap:16px}
+.btn{position:relative;display:block;width:100%;padding:21px 12px;border:2px solid #a34a4e;border-radius:12px;background:linear-gradient(180deg,#55545a,#17171b 48%,#303036);color:#f3e8e2;font:900 clamp(17px,4.6vw,23px) Arial,sans-serif;letter-spacing:.06em;text-shadow:0 2px 3px #000;box-shadow:inset 0 2px 1px #ffffff40,inset 0 -5px 12px #000,0 8px 18px #000;overflow:hidden}
+.btn:before{content:"";position:absolute;inset:-3px;border:2px solid #f02a3f;border-radius:12px;filter:drop-shadow(0 0 6px #f11);animation:arc 1.5s linear infinite;pointer-events:none}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:skewX(-25deg);animation:shine 3s linear infinite;pointer-events:none}
+@keyframes arc{to{transform:rotate(360deg)}}
+@keyframes shine{to{left:130%}}
+.btn:active{transform:translateY(3px);filter:brightness(1.4)}
+.note{font:11px Arial,sans-serif;color:#90777a;letter-spacing:.15em;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="scene">
+<div class="brand">WOLF EMPIRE</div>
+<section class="throne" aria-label="Wolf Empire">
+<div class="back"></div>
+<div class="wolf"><span class="crown">♛</span><span class="head">🐺</span><div class="cigar">━ сигара ━</div><div class="smoke">〰 〰</div></div>
+</section>
+<nav class="buttons">
+<button class="btn" type="button" id="enter">◉ ВОЙТИ НА САЙТ</button>
+<button class="btn" type="button" id="clear">⏻ ВЫЙТИ И ОЧИСТИТЬ</button>
+</nav>
+<div class="note">THE EMPIRE NEVER SLEEPS</div>
+</main>
+<script>
+document.getElementById('enter').addEventListener('click',()=>{});
+document.getElementById('clear').addEventListener('click',()=>{try{localStorage.clear();sessionStorage.clear()}catch(e){};if(window.Telegram?.WebApp){Telegram.WebApp.close()}});
+</script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body></html>
